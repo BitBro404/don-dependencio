@@ -1,6 +1,6 @@
 ---
 name: don-dependencio
-description: Flujo obligatorio para cualquier tarea de análisis, bug, cambio o revisión de código en un repositorio o workspace con varios repos. Recupera contexto, mapea dependencias (Graphify), planifica en disco con aprobación, implementa el cambio mínimo con pruebas y deja handoff reanudable. Exige Graphify, RTK, Caveman y Modern Web Guidance, o su sustituto documentado. No aplica a charla general sin repositorio.
+description: Flujo obligatorio para cualquier tarea de análisis, bug, cambio o revisión de código en un repositorio o workspace con varios repos. Recupera contexto, mapea dependencias (Graphify), planifica en disco con aprobación, implementa el cambio mínimo con pruebas y deja handoff reanudable. Exige Graphify, RTK, Caveman, Ponytail y Modern Web Guidance (o su sustituto documentado) y carga por defecto las skills de cada fase. No aplica a charla general sin repositorio.
 ---
 
 # Don Dependencio
@@ -17,8 +17,34 @@ Al inicio de cada tarea comprueba, sin instalar nada, qué hay disponible y anó
 | RTK | `rtk --version` y hook activo | Toda salida de terminal larga (tests, builds, logs, diffs) |
 | Caveman | skill/plugin `caveman` activo | Estilo de las respuestas al usuario |
 | Modern Web Guidance | skill/plugin `modern-web-guidance` o CLI | Todo cambio de HTML/CSS/JS/UI, paso 7 |
+| Ponytail | skill/plugin `ponytail` | Alcance mínimo del código, pasos 6 y 8 |
 
 Si una falta, **no la instales tú** ni la ejecutes con `npx`/`curl | sh` sin aprobación explícita. Aplica su **sustituto obligatorio** de `references/herramientas.md`: describe exactamente qué debe producir y cómo emularlo con lo que el agente ya tiene. Indica al usuario en una línea qué falta y el comando de instalación oficial que aparece en ese archivo.
+
+## Skills por fase (uso predeterminado)
+
+Si la skill está disponible, cárgala en su fase sin esperar a que el usuario la pida. Si falta, sigue el paso equivalente de esta guía. Las reglas de esta skill (plan, aprobaciones, pruebas) prevalecen sobre las de las skills cargadas.
+
+| Fase | Skill a cargar |
+|---|---|
+| 1. Contexto en repo desconocido o búsqueda fallida | `caveman-explore` |
+| 2. Mapa de dependencias / arquitectura | `graphify` |
+| 3. Fallo con causa desconocida, intermitente o regresión | `investigate-first` |
+| 6. Implementación (siempre) | `ponytail` (nivel `full`) para el alcance mínimo |
+| 6. Bug o cambio pequeño | `surgical-patch` |
+| 6. Funcionalidad nueva | `lean-build` |
+| 6. Reestructurar sin cambiar comportamiento | `safe-refactor` |
+| 5–6. Migración de esquema, datos, API o dependencias | `migration` (además de la aprobación del paso 5) |
+| 7. HTML/CSS/JS/UI | `modern-web-guidance`; extensiones de Chrome: `chrome-extensions` |
+| 8. Verificación | `verify-and-stop` |
+| 8. Revisión del cambio antes de entregar | `ponytail-review` (o `caveman-review` si se pide formato de una línea) |
+| Auditoría del repo completo | `ponytail-audit`; atajos pendientes: `ponytail-debt` |
+| Mensaje de commit (solo si se pide commit) | `caveman-commit` |
+| Respuestas al usuario (siempre) | `caveman` (nivel por defecto) |
+
+Reparto de estilos: **Ponytail decide qué código se escribe; Caveman decide cómo se redacta la respuesta.** No apliques los dos al mismo texto.
+
+**Nunca cargar sin petición explícita del usuario:** `caveman-setup`, `caveman-discover`, `caveman-manage`, `caveman-optimize`, `caveman-evidence-review`, `caveman-learn`, `caveman-compress` (envían datos a servicios externos o reescriben archivos), y los modos `ultracave`/`megacave`/`cavecrew` (delegación a subagentes; usa la regla de delegación de abajo).
 
 ## 1. Recupera contexto
 
