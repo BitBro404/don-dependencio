@@ -82,3 +82,23 @@ No instales nada sin la aprobación del usuario. Usa solo las fuentes oficiales 
 4. Accesibilidad: roles y nombres accesibles, foco visible y gestionado, contraste suficiente, `prefers-reduced-motion`.
 5. Rendimiento: imágenes con dimensiones y `loading="lazy"`, nada de JS que bloquee el render, y evitar saltos de layout.
 6. Anota en el plan qué features usaste y su estado Baseline.
+
+---
+
+## Ponytail: el cambio mínimo que resuelve la tarea
+
+- **Fuente oficial:** https://github.com/DietrichGebert/ponytail (npm: `@dietrichgebert/ponytail`)
+- **Instalación (plugin, reglas en cada turno):**
+  - Claude Code: `/plugin marketplace add DietrichGebert/ponytail` y `/plugin install ponytail@ponytail`
+  - Codex: `codex plugin marketplace add DietrichGebert/ponytail && codex plugin add ponytail@ponytail`; después aceptar sus hooks en `/hooks`.
+  - OpenCode: `opencode plugin add @dietrichgebert/ponytail`
+  - Solo skills, cualquier agente: `npx skills add DietrichGebert/ponytail -g --skill '*'`
+- Los hooks necesitan `node` en el PATH.
+
+**Contrato:** escribir solo lo que la tarea necesita reutilizando lo que ya existe, sin recortar validación, manejo de errores, seguridad ni accesibilidad; revisar el cambio leyendo también el código que toca.
+
+**Sustituto (sin Ponytail):**
+1. Antes de escribir, busca en el repo un componente, función o API nativa que ya lo resuelva.
+2. Nada de dependencias, capas, opciones ni abstracciones que la tarea no pida.
+3. Si dejas un atajo consciente, márcalo con un comentario `shortcut:` explicando el límite.
+4. Al revisar, lee los llamadores del código cambiado, no solo el diff.
